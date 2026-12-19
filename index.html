@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мил-преп на неделю</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E9EDEF;--card:#F7F9FA;--ink:#121619;--mute:#586369;--rule:#C8D0D4;--acc:#1E6B4A;--on:#fff;
+--d:"Unbounded","Arial Black",sans-serif;--b:"Onest","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#12171A;--card:#1A2125;--ink:#E8EDEF;--mute:#98A4AA;--rule:#2C373C;--acc:#5BC391;--on:#0B1510}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--b)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 56px}
+h1{font:700 clamp(30px,8vw,52px)/1.05 var(--d);margin:14px 0 12px}
+.lead{margin:0 0 22px;color:var(--mute);max-width:52ch}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media (min-width:560px){.grid{grid-template-columns:repeat(10,1fr)}}
+.n{aspect-ratio:1;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 18px var(--d);border-radius:10px;cursor:pointer}
+.n[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.n.empty{border-style:dashed;border-color:var(--rule);color:var(--mute)}
+.n:focus-visible,.go button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hint{margin:10px 0 0;font-size:14px;color:var(--mute)}
+article{margin-top:28px;background:var(--card);padding:22px 20px;border-top:3px solid var(--acc)}
+article h2{font:700 clamp(24px,6vw,34px)/1.1 var(--d);margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 6px;font-weight:600}
+.meta span{color:var(--mute);font-weight:400}
+h3{font:600 20px var(--d);margin:24px 0 8px}
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{border-bottom:1px solid var(--rule)}
+ul.ing label{display:flex;gap:12px;padding:9px 0;cursor:pointer}
+ul.ing input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc);flex:none}
+ul.ing input:checked+span{text-decoration:line-through;color:var(--mute)}
+ol.st{margin:0;padding-left:22px}
+ol.st li{margin:0 0 10px;max-width:62ch}
+.store{margin:20px 0 0;padding:12px 14px;border-left:4px solid var(--acc);background:var(--bg)}
+.go{display:flex;justify-content:space-between;margin-top:22px}
+.go button{padding:11px 16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 16px var(--b);border-radius:8px;cursor:pointer}
+.go button:disabled{opacity:.35;cursor:default}
+.lang{display:flex;justify-content:flex-end;gap:0;margin-top:18px}
+.lang button{padding:7px 14px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px var(--b);cursor:pointer}
+.lang button:first-child{border-radius:8px 0 0 8px;border-right-width:0}
+.lang button:last-child{border-radius:0 8px 8px 0}
+.lang button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.lang button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.soon{margin-top:28px;padding:20px;background:var(--card);color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="lang" role="group" aria-label="Язык / Language"><button id="lru">RU</button><button id="len">EN</button></div>
+<h1 id="h1">Что готовим на неделю</h1>
+<p class="lead" id="lead">Выбери номер, получишь простое блюдо на 7 порций: список продуктов, шаги и как хранить.</p>
+<div class="grid" id="grid" role="group" aria-label="Номера рецептов"></div>
+<p class="hint" id="hint">Пунктирные номера пока пустые: рецепты добавляются.</p>
+<div id="view" aria-live="polite"></div>
+</div>
+<script>
+const R = [
+{n:1,t:"Курица чахохбили с рисом",k:520,b:50,
+ ing:["1,4 кг куриного филе (на порцию 200 г)","420 г сухого риса (на порцию 60 г)","800 г томатов в собственном соку","500 г лука","500 г болгарского перца","30 г чеснока","20 г масла","600 мл горячей воды","Специи: хмели-сунели, паприка, чёрный перец, соль"],
+ st:["В форму насыпать рис, сверху филе кубиками, лук, перец и чеснок. Посыпать специями.","Залить томатами и горячей водой, сверху масло. Плотно накрыть фольгой и запекать при 200 °C около 45 минут.","Снять фольгу, запекать ещё 10 минут, перемешать."],
+ sf:"3 порции в холодильник, 4 сразу в морозилку. Размораживать с вечера в холодильнике, греть 1-1,5 минуты."},
+{n:2,t:"Курица масала с нутом и рисом",k:600,b:55,
+ ing:["1,4 кг куриного филе","400 г сухого риса","480 г консервированного нута (вес без жидкости)","400 г натурального йогурта","400 г томатной пассаты","400 г лука","40 г чеснока и имбиря","20 г масла","500 мл горячей воды","Специи: гарам масала или карри, зира, куркума, чили, соль"],
+ st:["Филе кубиками перемешать с йогуртом и специями, оставить минут на 30.","В форму рис, нут, лук и чеснок, сверху курицу с маринадом. Залить пассатой и горячей водой, накрыть фольгой, запекать при 200 °C 45 минут.","Без фольги ещё 10 минут, перемешать."],
+ sf:"3 порции в холодильник, 4 в морозилку."},
+{n:3,t:"Болоньезе с пенне",k:650,b:45,
+ ing:["1,2 кг говяжьего или индюшиного фарша (жирность около 10%)","450 г сухих пенне","800 г томатов в собственном соку","400 г лука","300 г моркови","30 г чеснока","40 г томатной пасты","20 г масла","140 г тёртого сыра","Специи: итальянские травы, паприка, перец, соль"],
+ st:["Обжарить лук и морковь, добавить фарш и жарить до цвета, 10-12 минут.","Добавить томаты, пасту, чеснок и специи. Тушить 25 минут.","Отварить пенне на минуту меньше, чем на упаковке, смешать с соусом и разложить по контейнерам. Сверху сыр."],
+ sf:"3 порции в холодильник, 4 в морозилку. Если фарш жирнее, калорийность выше."},
+{n:4,t:"Чили кон карне с рисом",k:650,b:43,
+ ing:["1,2 кг говяжьего фарша","350 г сухого риса","480 г красной фасоли и 200 г кукурузы (консервы, вес без жидкости)","800 г томатов в собственном соку","400 г лука","400 г болгарского перца","30 г чеснока","20 г масла","Специи: зира, копчёная паприка, чили, орегано, соль"],
+ st:["Обжарить фарш с луком и перцем 10 минут.","Добавить томаты, фасоль, кукурузу, чеснок и специи. Тушить 25 минут.","Отдельно отварить рис, разложить по контейнерам вместе с чили."],
+ sf:"3 порции в холодильник, 4 в морозилку."},
+{n:5,t:"Курица с булгуром, кабачком и зирой",k:540,b:54,
+ ing:["1,4 кг куриного филе","450 г сухого булгура","600 г кабачка","500 г болгарского перца","300 г лука","30 г чеснока","400 г томатов в собственном соку","40 г томатной пасты","20 г масла","600 мл горячей воды","Специи: зира, паприка, хмели-сунели или итальянские травы, чили, соль"],
+ st:["В форму булгур, овощи кубиками, филе кубиками и чеснок.","Залить томатами с пастой и горячей водой, накрыть фольгой. 200 °C около 35 минут, булгур готовится быстрее риса.","Без фольги ещё 10 минут, перемешать."],
+ sf:"3 порции в холодильник, 4 в морозилку."},
+{n:6,t:"Фузилли с индейкой, шпинатом и творожным сыром",k:520,b:52,
+ ing:["1,2 кг индюшиного филе","450 г сухих фузилли","320 г творожного сыра (лёгкий или протеиновый)","500 г черри","400 г лука","500 г шпината","30 г чеснока","15 г масла","цедра половины лимона","Специи: итальянские травы, копчёная паприка, сушёные чеснок и лук, перец, соль"],
+ st:["Творожный сыр, черри, лук, чеснок, масло и специи выложить в форму. 200 °C, 25 минут.","Размять в соус, добавить индейку кубиками и запекать ещё 15 минут, пока мясо не будет готово.","Вмешать отваренные фузилли, шпинат и цедру. Разложить по 7 контейнерам."],
+ sf:"3 порции в холодильник, 4 сразу в морозилку. Размораживать с вечера, греть 1-1,5 минуты."},
+{n:7,t:"Тефтели в томатном соусе с рисом",k:620,b:42,
+ ing:["1,2 кг говяжьего или индюшиного фарша","2 яйца и 80 г овсяных хлопьев","350 г сухого риса","800 г томатов в собственном соку","400 г лука","30 г чеснока","20 г масла","600 мл горячей воды","Специи: итальянские травы, зира, паприка, перец, соль"],
+ st:["Фарш смешать с яйцами, хлопьями, половиной тёртого лука и специями. Слепить 28-35 шариков.","В форму рис, лук, чеснок, залить томатами и горячей водой. Сверху тефтели. Накрыть фольгой, 200 °C около 45 минут.","Без фольги ещё 10-15 минут, дать постоять 10 минут."],
+ sf:"3 порции в холодильник, 4 в морозилку."},
+{n:8,t:"Рыба в томатно-кокосовом соусе с рисом",k:520,b:42,
+ ing:["1,4 кг филе белой рыбы (хек, треска, пангасиус)","420 г сухого риса","800 г томатов в собственном соку","400 мл лёгкого кокосового молока","400 г лука","30 г чеснока и имбиря","15 г масла","Специи: карри, куркума, зира, чили, соль"],
+ st:["Обжарить лук с чесноком и имбирём, добавить специи и через минуту томаты. Кипятить 10 минут, влить кокосовое молоко.","Рыбу кусками положить в соус и томить на слабом огне 8-10 минут, не мешая.","Отдельно отварить рис, разложить по контейнерам вместе с рыбой и соусом."],
+ sf:"Рыба хранится хуже: 3 порции в холодильник на 2-3 дня, 4 сразу в морозилку."},
+{n:9,t:"Буррито с курицей, рисом и фасолью",k:650,b:56,
+ ing:["1,4 кг куриного филе","350 г сухого риса","480 г красной фасоли (консервы, вес без жидкости)","300 г томатного соуса","400 г лука","7 больших лавашей","140 г тёртого сыра","20 г масла","Специи: зира, копчёная паприка, чили, чесночная и луковая приправа, соль"],
+ st:["Филе кубиками обжарить с луком и специями до готовности, 10-12 минут. Добавить соус и фасоль, прогреть 5 минут.","Отварить рис и смешать с начинкой.","Начинку разложить по лавашам с сыром, плотно завернуть. По желанию обжарить на сухой сковороде до корочки."],
+ sf:"Каждый буррито завернуть в фольгу или плёнку. 3 в холодильник, 4 в морозилку, размораживать с вечера."},
+{n:10,t:"Гречка с индейкой и грибами",k:520,b:55,
+ ing:["1,4 кг индюшиного филе","400 г сухой гречки","700 г шампиньонов","400 г лука","300 г моркови","30 г чеснока","20 г масла","700 мл горячей воды или бульона","Специи: сушёный чеснок, паприка, хмели-сунели, перец, соль"],
+ st:["В форму гречку, лук, морковь, грибы пластинами и индейку кубиками, добавить чеснок и специи.","Залить горячей водой, масло сверху. Накрыть фольгой, 200 °C около 40 минут.","Без фольги ещё 10 минут, перемешать."],
+ sf:"3 порции в холодильник, 4 в морозилку."}
+];
+const EN={
+1:{t:"Chakhokhbili chicken with rice",
+ ing:["1.4 kg chicken fillet (200 g per serving)","420 g dry rice (60 g per serving)","800 g canned tomatoes in their own juice","500 g onions","500 g bell peppers","30 g garlic","20 g oil","600 ml hot water","Spices: khmeli-suneli (Georgian spice mix), paprika, black pepper, salt"],
+ st:["Put the dry rice in a baking dish. Top with cubed chicken, diced onion and pepper, and garlic. Sprinkle with the spices.","Pour over the tomatoes and hot water, add the oil on top. Cover tightly with foil and bake at 200 °C (390 °F) for about 45 minutes.","Remove the foil, bake another 10 minutes, then stir."],
+ sf:"Keep 3 portions in the fridge and freeze 4 right away. Thaw overnight in the fridge, reheat for 1-1.5 minutes."},
+2:{t:"Chicken masala with chickpeas and rice",
+ ing:["1.4 kg chicken fillet","400 g dry rice","480 g canned chickpeas (drained weight)","400 g plain yoghurt","400 g tomato passata","400 g onions","40 g garlic and ginger","20 g oil","500 ml hot water","Spices: garam masala or curry powder, cumin, turmeric, chilli, salt"],
+ st:["Mix the cubed chicken with the yoghurt and spices and leave for about 30 minutes.","Put rice, chickpeas, onion and garlic in a dish and top with the marinated chicken. Add the passata and hot water, cover with foil and bake at 200 °C for 45 minutes.","Uncover and bake 10 more minutes, then stir."],
+ sf:"3 portions in the fridge, 4 in the freezer."},
+3:{t:"Bolognese with penne",
+ ing:["1.2 kg beef or turkey mince (about 10% fat)","450 g dry penne","800 g canned tomatoes in their own juice","400 g onions","300 g carrots","30 g garlic","40 g tomato paste","20 g oil","140 g grated cheese","Spices: Italian herbs, paprika, pepper, salt"],
+ st:["Fry the onion and carrot, add the mince and brown it, 10-12 minutes.","Add tomatoes, paste, garlic and spices. Simmer for 25 minutes.","Boil the penne 1 minute less than the packet says, mix with the sauce and portion into containers. Top with cheese."],
+ sf:"3 portions in the fridge, 4 in the freezer. Calories are higher if the mince is fattier."},
+4:{t:"Chili con carne with rice",
+ ing:["1.2 kg beef mince","350 g dry rice","480 g kidney beans and 200 g sweetcorn (canned, drained weight)","800 g canned tomatoes in their own juice","400 g onions","400 g bell peppers","30 g garlic","20 g oil","Spices: cumin, smoked paprika, chilli, oregano, salt"],
+ st:["Brown the mince with the onion and pepper for 10 minutes.","Add tomatoes, beans, sweetcorn, garlic and spices. Simmer for 25 minutes.","Cook the rice separately and portion it with the chili."],
+ sf:"3 portions in the fridge, 4 in the freezer."},
+5:{t:"Chicken with bulgur, courgette and cumin",
+ ing:["1.4 kg chicken fillet","450 g dry bulgur","600 g courgette (zucchini)","500 g bell peppers","300 g onions","30 g garlic","400 g canned tomatoes in their own juice","40 g tomato paste","20 g oil","600 ml hot water","Spices: cumin, paprika, khmeli-suneli or Italian herbs, chilli, salt"],
+ st:["Put bulgur, diced vegetables, cubed chicken and garlic in a baking dish.","Pour over the tomatoes mixed with the paste and the hot water, cover with foil. Bake at 200 °C for about 35 minutes; bulgur cooks faster than rice.","Uncover and bake 10 more minutes, then stir."],
+ sf:"3 portions in the fridge, 4 in the freezer."},
+6:{t:"Fusilli with turkey, spinach and cream cheese",
+ ing:["1.2 kg turkey breast fillet","450 g dry fusilli","320 g cream cheese (light or high-protein)","500 g cherry tomatoes","400 g onions","500 g spinach","30 g garlic","15 g oil","zest of half a lemon","Spices: Italian herbs, smoked paprika, garlic and onion powder, pepper, salt"],
+ st:["Put the cream cheese, cherry tomatoes, onion, garlic, oil and spices in a dish. Bake at 200 °C for 25 minutes.","Mash into a sauce, add the cubed turkey and bake 15 more minutes until the meat is cooked through.","Stir in the cooked fusilli, spinach and lemon zest. Portion into 7 containers."],
+ sf:"3 portions in the fridge, 4 in the freezer right away. Thaw overnight, reheat for 1-1.5 minutes."},
+7:{t:"Meatballs in tomato sauce with rice",
+ ing:["1.2 kg beef or turkey mince","2 eggs and 80 g rolled oats","350 g dry rice","800 g canned tomatoes in their own juice","400 g onions","30 g garlic","20 g oil","600 ml hot water","Spices: Italian herbs, cumin, paprika, pepper, salt"],
+ st:["Mix the mince with the eggs, oats, half of the grated onion and the spices. Shape 28-35 meatballs.","Put rice, the rest of the onion and garlic in a dish, pour over the tomatoes and hot water. Place the meatballs on top, cover with foil and bake at 200 °C for about 45 minutes.","Uncover and bake another 10-15 minutes, then let it stand for 10 minutes."],
+ sf:"3 portions in the fridge, 4 in the freezer."},
+8:{t:"Fish in tomato-coconut sauce with rice",
+ ing:["1.4 kg white fish fillet (hake, cod, pangasius)","420 g dry rice","800 g canned tomatoes in their own juice","400 ml light coconut milk","400 g onions","30 g garlic and ginger","15 g oil","Spices: curry powder, turmeric, cumin, chilli, salt"],
+ st:["Fry the onion with garlic and ginger, add the spices and, a minute later, the tomatoes. Simmer 10 minutes, then pour in the coconut milk.","Add the fish in chunks and cook gently for 8-10 minutes without stirring.","Cook the rice separately and portion it with the fish and sauce."],
+ sf:"Fish keeps less well: 3 portions in the fridge for 2-3 days, freeze 4 right away."},
+9:{t:"Chicken burritos with rice and beans",
+ ing:["1.4 kg chicken fillet","350 g dry rice","480 g kidney beans (canned, drained weight)","300 g tomato sauce","400 g onions","7 large flatbreads (lavash or tortilla wraps)","140 g grated cheese","20 g oil","Spices: cumin, smoked paprika, chilli, garlic and onion powder, salt"],
+ st:["Fry the cubed chicken with the onion and spices until cooked, 10-12 minutes. Add the sauce and beans and heat for 5 minutes.","Cook the rice and mix it into the filling.","Divide the filling between the flatbreads, add cheese and roll up tightly. Optionally crisp them in a dry pan."],
+ sf:"Wrap each burrito in foil or cling film. 3 in the fridge, 4 in the freezer; thaw overnight in the fridge."},
+10:{t:"Buckwheat with turkey and mushrooms",
+ ing:["1.4 kg turkey breast fillet","400 g dry buckwheat","700 g mushrooms","400 g onions","300 g carrots","30 g garlic","20 g oil","700 ml hot water or stock","Spices: garlic powder, paprika, khmeli-suneli, pepper, salt"],
+ st:["Put buckwheat, onion, carrot, sliced mushrooms and cubed turkey in a dish, add garlic and spices.","Pour over the hot water and add the oil on top. Cover with foil and bake at 200 °C for about 40 minutes.","Uncover, bake 10 more minutes and stir."],
+ sf:"3 portions in the fridge, 4 in the freezer."}
+};
+const UI={
+ru:{title:"Мил-преп на неделю",h1:"Что готовим на неделю",lead:"Выбери номер, получишь простое блюдо на 7 порций: список продуктов, шаги и как хранить.",hint:"Пунктирные номера пока пустые: рецепты добавляются.",kcal:"ккал",per:"на порцию",p:"Б",g:"г",sv:"7 порций, калорийность приблизительная",ing:"Продукты",st:"Приготовление",sto:"Хранение.",back:"Назад",next:"Дальше",soon:n=>"Рецепта №"+n+" пока нет. Выбери любой номер без пунктира.",grp:"Номера рецептов"},
+en:{title:"Weekly meal prep",h1:"What we are cooking this week",lead:"Pick a number to get a simple dish for 7 portions: ingredients, method and storage.",hint:"Dashed numbers are empty for now: recipes are being added.",kcal:"kcal",per:"per portion",p:"P",g:"g",sv:"7 portions, calories are approximate",ing:"Ingredients",st:"Method",sto:"Storage.",back:"Back",next:"Next",soon:n=>"There is no recipe #"+n+" yet. Pick any number without a dashed outline.",grp:"Recipe numbers"}
+};
+let lang='ru';
+try{const s=localStorage.getItem('lang'); lang = s || ((navigator.language||'ru').toLowerCase().startsWith('ru')?'ru':'en');}catch(e){}
+const grid=document.getElementById('grid'), view=document.getElementById('view');
+let cur=0;
+const byN={}; R.forEach(r=>byN[r.n]=r);
+function applyLang(){
+  const u=UI[lang];
+  document.documentElement.lang=lang; document.title=u.title;
+  document.getElementById('h1').textContent=u.h1;
+  document.getElementById('lead').textContent=u.lead;
+  document.getElementById('hint').textContent=u.hint;
+  grid.setAttribute('aria-label',u.grp);
+  document.getElementById('lru').setAttribute('aria-pressed',lang==='ru');
+  document.getElementById('len').setAttribute('aria-pressed',lang==='en');
+}
+function setLang(l){ lang=l; try{localStorage.setItem('lang',l)}catch(e){} applyLang(); renderGrid(); if(cur) show(cur); }
+document.getElementById('lru').onclick=()=>setLang('ru');
+document.getElementById('len').onclick=()=>setLang('en');
+function renderGrid(){
+  grid.innerHTML='';
+  for(let i=1;i<=30;i++){
+    const b=document.createElement('button');
+    b.className='n'+(byN[i]?'':' empty'); b.textContent=i;
+    b.setAttribute('aria-pressed', i===cur);
+    b.onclick=()=>show(i); grid.appendChild(b);
+  }
+}
+function show(i){
+  cur=i; history.replaceState(null,'','#r'+i); renderGrid();
+  const u=UI[lang], r=byN[i]; view.innerHTML='';
+  if(!r){ view.innerHTML='<div class="soon">'+u.soon(i)+'</div>'; return; }
+  const d=(lang==='en'&&EN[i])?EN[i]:r;
+  const a=document.createElement('article');
+  a.innerHTML='<h2>'+d.t+'</h2><p class="meta">'+r.k+' '+u.kcal+' <span>'+u.per+'</span> '+u.p+' '+r.b+' '+u.g+' <span>'+u.sv+'</span></p>'
+   +'<h3>'+u.ing+'</h3><ul class="ing">'+d.ing.map(x=>'<li><label><input type="checkbox"><span>'+x+'</span></label></li>').join('')+'</ul>'
+   +'<h3>'+u.st+'</h3><ol class="st">'+d.st.map(x=>'<li>'+x+'</li>').join('')+'</ol>'
+   +'<p class="store"><b>'+u.sto+'</b> '+d.sf+'</p>'
+   +'<div class="go"><button id="pv">'+u.back+'</button><button id="nx">'+u.next+'</button></div>';
+  view.appendChild(a);
+  const pv=document.getElementById('pv'), nx=document.getElementById('nx');
+  pv.disabled=!byN[i-1]; nx.disabled=!byN[i+1];
+  pv.onclick=()=>show(i-1); nx.onclick=()=>show(i+1);
+}
+applyLang(); renderGrid();
+const m=/^#r(\d+)$/.exec(location.hash); if(m&&+m[1]>=1&&+m[1]<=30) show(+m[1]);
+</script>
+</body>
+</html>
